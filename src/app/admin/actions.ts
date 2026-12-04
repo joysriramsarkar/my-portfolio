@@ -5,12 +5,8 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { estimateReadTime } from '@/lib/articles';
-import { clearSession, createSession, isAdmin, verifyPassword } from '@/lib/auth';
+import { clearSession, isAdmin } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-
-export interface LoginState {
-  error?: string;
-}
 
 export interface ArticleFormState {
   error?: string;
@@ -24,30 +20,6 @@ function slugify(value: string): string {
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '');
-}
-
-export async function loginAction(
-  _prevState: LoginState,
-  formData: FormData
-): Promise<LoginState> {
-  if (!process.env.ADMIN_PASSWORD || !process.env.ADMIN_SESSION_SECRET) {
-    return {
-      error:
-        'Admin access is not configured on this deployment. Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET.',
-    };
-  }
-
-  const password = String(formData.get('password') ?? '');
-
-  if (!password) {
-    return { error: 'পাসওয়ার্ড লিখুন।' };
-  }
-  if (!verifyPassword(password)) {
-    return { error: 'পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।' };
-  }
-
-  await createSession();
-  redirect('/admin/writing');
 }
 
 export async function logoutAction(): Promise<void> {

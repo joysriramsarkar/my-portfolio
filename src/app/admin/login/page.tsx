@@ -12,10 +12,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminLoginPage() {
+export default async function AdminLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
   if (await isAdmin()) {
     redirect('/admin/writing');
   }
+
+  const { error } = await searchParams;
 
   return (
     <main
@@ -56,7 +62,7 @@ export default async function AdminLoginPage() {
             </p>
           </div>
 
-          <LoginForm />
+          <LoginForm error={error} />
         </div>
 
         <p className="mt-4 text-center text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--text-faint)]">
