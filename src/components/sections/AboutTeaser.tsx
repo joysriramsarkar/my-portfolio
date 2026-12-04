@@ -39,7 +39,7 @@ export default function AboutTeaser({ language }: AboutTeaserProps) {
                 </p>
               </div>
             </div>
-            <p className="section-label text-[var(--accent-bengali)] mb-2">05 / ABOUT</p>
+            <p className="section-label text-[var(--accent-bengali)] mb-2">06 / ABOUT</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-6">
               {isBn
                 ? 'আমি প্রথাগত ধারায় আসিনি, এসেছি তৈরি করার তাগিদে'

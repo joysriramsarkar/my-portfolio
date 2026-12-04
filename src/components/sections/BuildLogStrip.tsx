@@ -24,7 +24,7 @@ export default function BuildLogStrip({ language }: BuildLogStripProps) {
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="section-label text-[var(--accent-bengali)] mb-2">03 / BUILD LOG</p>
+            <p className="section-label text-[var(--accent-bengali)] mb-2">05 / BUILD LOG</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)]">
               {isBn ? 'বিল্ড লগ' : 'Build Log'}
             </h2>

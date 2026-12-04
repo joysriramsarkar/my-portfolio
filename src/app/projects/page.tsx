@@ -125,7 +125,7 @@ export default function ProjectsCataloguePage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className="group border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] p-6 rounded transition-all flex flex-col justify-between"
+                className="group border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] p-6 rounded transition-all hover:-translate-y-0.5 hover:shadow-sm flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">

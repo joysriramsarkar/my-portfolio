@@ -77,10 +77,12 @@ export default function HowIBuild({ language }: HowIBuildProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: i * 0.07 }}
-              className="bg-[var(--surface-2)] p-6"
+              className="group bg-[var(--surface-2)] p-6 transition-colors hover:bg-[var(--surface)]"
             >
-              <span className="project-number block mb-3">{step.num}</span>
-              <h3 className="text-sm font-semibold text-[var(--text)] mb-2">
+              <span className="project-number block mb-3 transition-colors group-hover:text-[var(--accent-bengali)]">
+                {step.num}
+              </span>
+              <h3 className="text-sm font-semibold text-[var(--text)] mb-2 transition-colors group-hover:text-[var(--accent-bengali)]">
                 {isBn ? step.titleBn : step.titleEn}
               </h3>
               <p className="text-sm text-[var(--text-muted)] leading-relaxed">

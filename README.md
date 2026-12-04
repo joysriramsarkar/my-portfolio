@@ -29,13 +29,10 @@ Canonical open-source repository for my personal engineering portfolio. Built wi
 
 - **Global Language Persistence**: Bengali (primary) & English. Seamlessly synchronizes state across routes via `LanguageProvider`, `localStorage`, URL search params (`?lang=en`), and dynamic `<html lang>` synchronization.
 - **Deep Technical Case Studies**: Detailed breakdowns of Bangla Typing, POS, Chalao, and Nilang — architecture decisions, failure modes, grapheme segmentation, and lessons learned.
-- **Dynamic SEO & Metadata**: 
-  - Dynamic `generateMetadata` for case studies and writing pieces.
-  - Multilingual sitemap (`sitemap.ts`) with `alternates.languages` (`bn` and `en`).
-  - Strict HTTP security headers (CSP, HSTS, X-Content-Type-Options, Permissions-Policy).
-  - Valid Schema.org `Person` JSON-LD structured data.
+- **Dynamic SEO & Metadata**: Per-route metadata via nested route layouts (`src/lib/seo.ts`), canonical URLs and `hreflang` alternates, dynamic `generateMetadata` for case studies and writing, `robots.ts` + multilingual sitemap, `Article`/`SoftwareSourceCode` JSON-LD, and a custom 404.
+- **Security Headers**: HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy (see `next.config.ts`).
 - **Optimized Media Assets**: 100% WebP image pipelines with explicit dimensions and modern responsive srcset.
-- **Accessibility (a11y)**: Accessible skip-to-content mechanism (`#main-content`), proper ARIA labels, semantic landmark hierarchy, and screen-reader tested status badges.
+- **Accessibility (a11y)**: Accessible skip-to-content mechanism (`#main-content`), proper ARIA labels, semantic landmark hierarchy, reduced-motion support, and screen-reader tested status badges.
 
 ---
 
@@ -55,7 +52,42 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-All portfolio content is statically typed in `src/data/` — no external database required.
+All portfolio content is statically typed in `src/data/` — no external database required. **Writing** is the exception: articles live in PostgreSQL (Neon) and are managed from the built-in admin panel.
+
+---
+
+## ✍️ Writing Admin
+
+The public `/writing` section is database-backed. You can create, edit, unpublish, and delete articles from `/admin` without touching code.
+
+```bash
+# One-time database setup
+npm run db:push     # create the Article table
+npm run db:seed     # import the starter essays from src/data/writing.ts
+
+# Open the admin panel
+# http://localhost:3000/admin
+```
+
+Required environment variables (see `.env.example`):
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Pooled PostgreSQL connection used by the app |
+| `DIRECT_URL` | Direct connection used by Prisma for schema changes |
+| `ADMIN_PASSWORD` | Password for `/admin` |
+| `ADMIN_SESSION_SECRET` | Random secret used to sign the admin session cookie |
+
+Features:
+
+- **Draft / Published states** — drafts stay private until you publish.
+- **Bilingual fields** — write separate Bengali and English titles, excerpts, and Markdown content.
+- **Markdown editor** with heading, bold, link, and list shortcuts plus live preview.
+- **Automatic read time**, slug generation, and slug uniqueness validation.
+- **Instant revalidation** — publishing from the admin updates `/writing` and the article URL immediately.
+- **Graceful fallback** — if the database is unreachable, the public site falls back to the starter essays in `src/data/writing.ts`.
+
+For deployment, add the four environment variables to Vercel and run `npm run db:push` once against the production database.
 
 ---
 

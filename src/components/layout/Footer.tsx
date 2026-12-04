@@ -1,16 +1,10 @@
 import Link from 'next/link';
-import { Github, Linkedin, Twitter, Facebook } from 'lucide-react';
+import { ArrowUp, Mail, MapPin } from 'lucide-react';
+import { contactDetails, socialLinks } from '@/data/social';
 
 interface SiteFooterProps {
   language: 'bn' | 'en';
 }
-
-const socialLinks = [
-  { icon: Github, href: 'https://github.com/joysriramsarkar', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/জয়শ্রীরাম-সরকার-abb282110/', label: 'LinkedIn' },
-  { icon: Twitter, href: 'https://x.com/SarkarJoysriram', label: 'Twitter / X' },
-  { icon: Facebook, href: 'https://www.facebook.com/joysriramsarkar0', label: 'Facebook' },
-];
 
 const footerLinks = [
   { href: '/projects', labelEn: 'Projects', labelBn: 'প্রজেক্ট' },
@@ -25,23 +19,28 @@ export default function SiteFooter({ language }: SiteFooterProps) {
   const isBn = language === 'bn';
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--bg)] mt-auto">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12">
-        <div className="flex flex-col md:flex-row justify-between gap-8">
+    <footer className="mt-auto border-t border-[var(--border)] bg-[var(--bg)]">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_0.8fr_1fr]">
           {/* Brand */}
           <div>
             <Link
               href="/"
-              className="font-semibold text-[var(--text)] hover:text-[var(--accent-bengali)] transition-colors text-sm"
+              className="text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent-bengali)]"
             >
               {isBn ? 'জয়শ্রীরাম সরকার' : 'Joysriram Sarkar'}
             </Link>
-            <p className="text-[var(--text-faint)] text-xs mt-1 leading-relaxed max-w-[240px]">
+            <p className="mt-2 max-w-[280px] text-xs leading-relaxed text-[var(--text-faint)]">
               {isBn
                 ? 'AI-সহায়ক নির্মাতা · বাংলা-প্রথম প্রযুক্তি · ওপেন সোর্স'
-                : 'AI-assisted builder · Bengali-first tech · Open source'}
+                : 'AI-assisted builder · Bengali-first technology · Open source'}
             </p>
-            <div className="flex gap-3 mt-4">
+            <p className="mt-3 max-w-[300px] text-[11px] leading-relaxed text-[var(--text-faint)]">
+              {isBn
+                ? 'বাংলা ভাষা ও প্রযুক্তির সংযোগস্থলে ছোট ছোট টুল, পণ্য ও পরীক্ষা তৈরি করছি।'
+                : 'Building small tools, products, and experiments at the intersection of Bengali language and technology.'}
+            </p>
+            <div className="mt-5 flex gap-2">
               {socialLinks.map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -49,22 +48,25 @@ export default function SiteFooter({ language }: SiteFooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-[var(--text-faint)] hover:text-[var(--accent-bengali)] transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border)] text-[var(--text-faint)] transition-colors hover:border-[var(--accent-bengali)] hover:text-[var(--accent-bengali)]"
                 >
-                  <Icon className="w-4 h-4" aria-hidden="true" />
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Links */}
+          {/* Navigate */}
           <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <p className="section-label mb-4 text-[var(--text-faint)]">
+              {isBn ? 'পরিভ্রমণ' : 'Navigate'}
+            </p>
+            <ul className="space-y-2.5">
               {footerLinks.map(({ href, labelEn, labelBn }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-[var(--text-muted)] hover:text-[var(--text)] text-sm transition-colors"
+                    className="text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--accent-bengali)]"
                   >
                     {isBn ? labelBn : labelEn}
                   </Link>
@@ -72,18 +74,57 @@ export default function SiteFooter({ language }: SiteFooterProps) {
               ))}
             </ul>
           </nav>
+
+          {/* Contact */}
+          <div>
+            <p className="section-label mb-4 text-[var(--text-faint)]">
+              {isBn ? 'যোগাযোগ' : 'Get in touch'}
+            </p>
+            <a
+              href={`mailto:${contactDetails.email}`}
+              className="inline-flex items-start gap-2 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--accent-bengali)]"
+            >
+              <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="break-all">{contactDetails.email}</span>
+            </a>
+            <p className="mt-3 inline-flex items-start gap-2 text-sm text-[var(--text-muted)]">
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {isBn ? contactDetails.locationBn : contactDetails.locationEn}
+            </p>
+            <Link
+              href="/#contact"
+              className="mt-5 inline-flex items-center gap-1.5 rounded border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent-bengali)] hover:text-[var(--accent-bengali)]"
+            >
+              {isBn ? 'বার্তা পাঠান' : 'Send a message'}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
 
         {/* Bottom */}
-        <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row justify-between gap-2">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="section-label">
             {isBn
               ? '© ২০২৬ জয়শ্রীরাম সরকার। সর্বস্বত্ব সংরক্ষিত।'
               : '© 2026 Joysriram Sarkar. All rights reserved.'}
           </p>
-          <p className="section-label">
-            {isBn ? 'শিলিগুড়ি, পশ্চিমবঙ্গ, ভারত' : 'Siliguri, West Bengal, India'}
-          </p>
+          <div className="flex items-center gap-5">
+            <a
+              href="https://github.com/joysriramsarkar/my-portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="section-label transition-colors hover:text-[var(--accent-bengali)]"
+            >
+              {isBn ? 'সোর্স কোড' : 'Source'}
+            </a>
+            <a
+              href="#top"
+              className="section-label inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-bengali)]"
+            >
+              {isBn ? 'উপরে ফিরুন' : 'Back to top'}
+              <ArrowUp className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

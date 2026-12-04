@@ -10,15 +10,22 @@ import SiteFooter from '@/components/layout/Footer';
 import { timeline } from '@/data/content';
 
 const CAPABILITIES = [
-  { nameEn: 'Web UI & Design System Implementation', nameBn: 'ওয়েব ইউআই ও ডিজাইন সিস্টেম বাস্তবায়ন', level: 'Comfortable', levelBn: 'দক্ষ / স্বাচ্ছন্দ্য', pct: 90 },
-  { nameEn: 'AI-assisted Development & Prompt Engineering', nameBn: 'এআই-সহায়ক উন্নয়ন ও সিস্টেম প্রম্পটিং', level: 'Comfortable', levelBn: 'দক্ষ / স্বাচ্ছন্দ্য', pct: 92 },
-  { nameEn: 'Bengali-first UX & Grapheme Architecture', nameBn: 'বাংলা-প্রথম ইউএক্স ও গ্রাফিম আর্কিটেকচার', level: 'Comfortable', levelBn: 'দক্ষ / স্বাচ্ছন্দ্য', pct: 88 },
-  { nameEn: 'Product Prototyping & Architecture Planning', nameBn: 'প্রোডাক্ট প্রোটোটাইপিং ও আর্কিটেকচার পরিকল্পনা', level: 'Comfortable', levelBn: 'দক্ষ / স্বাচ্ছন্দ্য', pct: 85 },
-  { nameEn: 'Database Schema Design (SQLite, Prisma, Supabase)', nameBn: 'ডেটাবেস স্কিমা ডিজাইন ও কুয়েরি অপটিমাইজেশন', level: 'Working knowledge', levelBn: 'কার্যকর জ্ঞান', pct: 75 },
-  { nameEn: 'Python Scripting & Automation Tools', nameBn: 'পাইথন স্ক্রিপ্টিং ও অটোমেশন টুলস', level: 'Working knowledge', levelBn: 'কার্যকর জ্ঞান', pct: 72 },
-  { nameEn: 'Native Android Development', nameBn: 'নেটিভ অ্যান্ড্রয়েড ডেভেলপমেন্ট', level: 'Learning', levelBn: 'শিক্ষানবিস / চর্চা', pct: 55 },
-  { nameEn: 'Compilers, AST & Language Design (Nilang)', nameBn: 'কম্পাইলার, এএসটি ও ল্যাঙ্গুয়েজ ডিজাইন', level: 'Exploring', levelBn: 'পরীক্ষামূলক অন্বেষণ', pct: 45 },
+  { nameEn: 'Web UI & Design System Implementation', nameBn: 'ওয়েব ইউআই ও ডিজাইন সিস্টেম বাস্তবায়ন', level: 'Comfortable', levelBn: 'দক্ষ / স্বাচ্ছন্দ্য', levelKey: 'strong' as const },
+  { nameEn: 'AI-assisted Development & Prompt Engineering', nameBn: 'এআই-সহায়ক উন্নয়ন ও সিস্টেম প্রম্পটিং', level: 'Comfortable', levelBn: 'দক্ষ / স্বাচ্ছন্দ্য', levelKey: 'strong' as const },
+  { nameEn: 'Bengali-first UX & Grapheme Architecture', nameBn: 'বাংলা-প্রথম ইউএক্স ও গ্রাফিম আর্কিটেকচার', level: 'Comfortable', levelBn: 'দক্ষ / স্বাচ্ছন্দ্য', levelKey: 'strong' as const },
+  { nameEn: 'Product Prototyping & Architecture Planning', nameBn: 'প্রোডাক্ট প্রোটোটাইপিং ও আর্কিটেকচার পরিকল্পনা', level: 'Comfortable', levelBn: 'দক্ষ / স্বাচ্ছন্দ্য', levelKey: 'strong' as const },
+  { nameEn: 'Database Schema Design (SQLite, Prisma, Supabase)', nameBn: 'ডেটাবেস স্কিমা ডিজাইন ও কুয়েরি অপটিমাইজেশন', level: 'Working knowledge', levelBn: 'কার্যকর জ্ঞান', levelKey: 'working' as const },
+  { nameEn: 'Python Scripting & Automation Tools', nameBn: 'পাইথন স্ক্রিপ্টিং ও অটোমেশন টুলস', level: 'Working knowledge', levelBn: 'কার্যকর জ্ঞান', levelKey: 'working' as const },
+  { nameEn: 'Native Android Development', nameBn: 'নেটিভ অ্যান্ড্রয়েড ডেভেলপমেন্ট', level: 'Learning', levelBn: 'শিক্ষানবিস / চর্চা', levelKey: 'learning' as const },
+  { nameEn: 'Compilers, AST & Language Design (Nilang)', nameBn: 'কম্পাইলার, এএসটি ও ল্যাঙ্গুয়েজ ডিজাইন', level: 'Exploring', levelBn: 'পরীক্ষামূলক অন্বেষণ', levelKey: 'exploring' as const },
 ];
+
+const LEVEL_STYLES = {
+  strong: 'border-[var(--accent-bengali)] bg-[var(--accent-bengali-bg)] text-[var(--accent-bengali)]',
+  working: 'border-[var(--accent-tech)] bg-[var(--accent-tech-bg)] text-[var(--accent-tech)]',
+  learning: 'border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text-muted)]',
+  exploring: 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-faint)]',
+} as const;
 
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -131,26 +138,29 @@ export default function AboutPage() {
             </h2>
             <p className="text-xs text-[var(--text-muted)] mt-1">
               {isBn
-                ? 'কৃত্রিম স্কোর নয়, বরং বাস্তব সক্ষমতার সৎ মূল্যায়ন।'
-                : 'Not inflated vanity numbers, but an honest assessment of current technical proficiency.'}
+                ? 'কোনো বানানো পার্সেন্টেজ নয় — বর্তমান দক্ষতার সৎ ও কার্যকর মূল্যায়ন।'
+                : 'No invented percentages — a practical, current assessment of what I can actually ship.'}
             </p>
           </div>
 
-          <div className="space-y-5">
+          <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {CAPABILITIES.map((cap) => (
-              <div key={cap.nameEn}>
-                <div className="flex justify-between items-center text-xs sm:text-sm font-medium mb-1.5">
-                  <span className="text-[var(--text)]">{isBn ? cap.nameBn : cap.nameEn}</span>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">
-                    {isBn ? cap.levelBn : cap.level}
-                  </span>
-                </div>
-                <div className="w-full h-2 bg-[var(--surface-2)] rounded-full overflow-hidden border border-[var(--border)]">
-                  <div
-                    className="h-full bg-[var(--accent-bengali)] rounded-full transition-all duration-500"
-                    style={{ width: `${cap.pct}%` }}
+              <div
+                key={cap.nameEn}
+                className="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3 last:border-b-0 sm:border-b-0 sm:pb-0"
+              >
+                <span className="flex items-start gap-2 text-xs font-medium text-[var(--text)] sm:text-sm">
+                  <span
+                    className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--accent-bengali)]"
+                    aria-hidden="true"
                   />
-                </div>
+                  {isBn ? cap.nameBn : cap.nameEn}
+                </span>
+                <span
+                  className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${LEVEL_STYLES[cap.levelKey]}`}
+                >
+                  {isBn ? cap.levelBn : cap.level}
+                </span>
               </div>
             ))}
           </div>

@@ -2,31 +2,16 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, Facebook, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, ArrowRight, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import emailjs from '@emailjs/browser';
+import { contactDetails, socialLinks } from '@/data/social';
 
 interface ContactProps {
   language: 'bn' | 'en';
-  t?: {
-    contact?: string;
-    address?: string;
-    namePlaceholder?: string;
-    emailPlaceholder?: string;
-    messagePlaceholder?: string;
-    sendMessage?: string;
-  };
 }
-
-const socialLinks = [
-  { icon: Github, href: 'https://github.com/joysriramsarkar', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/joyshriramsarkar/', label: 'LinkedIn' },
-  { icon: Twitter, href: 'https://x.com/SarkarJoysriram', label: 'Twitter / X' },
-  { icon: Facebook, href: 'https://www.facebook.com/joysriramsarkar0', label: 'Facebook' },
-];
 
 export default function Contact({ language }: ContactProps) {
   const { toast } = useToast();
@@ -127,7 +112,7 @@ export default function Contact({ language }: ContactProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
           >
-            <p className="section-label text-[var(--accent-bengali)] mb-2">07 / CONTACT</p>
+            <p className="section-label text-[var(--accent-bengali)] mb-2">08 / CONTACT</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-4">
               {isBn ? 'একসাথে কিছু তৈরি করি' : "Let's build something"}
             </h2>
@@ -145,10 +130,10 @@ export default function Contact({ language }: ContactProps) {
                 <div>
                   <div className="text-xs font-mono text-[var(--text-faint)]">EMAIL</div>
                   <a
-                    href="mailto:joysriram.sarkar.56@gmail.com"
+                    href={`mailto:${contactDetails.email}`}
                     className="text-sm font-medium text-[var(--text)] hover:text-[var(--accent-bengali)] transition-colors"
                   >
-                    joysriram.sarkar.56@gmail.com
+                    {contactDetails.email}
                   </a>
                 </div>
               </div>
@@ -160,10 +145,10 @@ export default function Contact({ language }: ContactProps) {
                 <div>
                   <div className="text-xs font-mono text-[var(--text-faint)]">PHONE</div>
                   <a
-                    href="tel:+917584864899"
+                    href={contactDetails.phoneHref}
                     className="text-sm font-medium text-[var(--text)] hover:text-[var(--accent-bengali)] transition-colors"
                   >
-                    +91 7584864899
+                    {contactDetails.phone}
                   </a>
                 </div>
               </div>
@@ -175,7 +160,7 @@ export default function Contact({ language }: ContactProps) {
                 <div>
                   <div className="text-xs font-mono text-[var(--text-faint)]">LOCATION</div>
                   <div className="text-sm font-medium text-[var(--text)]">
-                    {isBn ? 'শিলিগুড়ি, পশ্চিমবঙ্গ, ভারত' : 'Siliguri, West Bengal, India'}
+                    {isBn ? contactDetails.locationBn : contactDetails.locationEn}
                   </div>
                 </div>
               </div>
@@ -208,6 +193,26 @@ export default function Contact({ language }: ContactProps) {
             transition={{ duration: 0.4, delay: 0.1 }}
             className="p-6 sm:p-8 rounded border border-[var(--border)] bg-[var(--surface)]"
           >
+            <div className="mb-6 flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
+              <div>
+                <p className="section-label text-[var(--accent-bengali)]">
+                  {isBn ? 'সরাসরি বার্তা' : 'DIRECT MESSAGE'}
+                </p>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  {isBn
+                    ? 'সাধারণত ২৪–৪৮ ঘণ্টার মধ্যে উত্তর দিই।'
+                    : 'I usually reply within 24–48 hours.'}
+                </p>
+              </div>
+              <a
+                href={`mailto:${contactDetails.email}`}
+                className="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--text-faint)] transition-colors hover:text-[var(--accent-bengali)]"
+              >
+                {isBn ? 'ইমেল করুন' : 'Email directly'}
+                <ArrowRight className="w-3 h-3" aria-hidden="true" />
+              </a>
+            </div>
+
             <form className="space-y-4" onSubmit={handleSubmit} noValidate>
               <input
                 type="text"
@@ -220,45 +225,49 @@ export default function Contact({ language }: ContactProps) {
                 autoComplete="off"
               />
 
-              <div>
-                <label htmlFor="contact-name" className="block text-xs font-mono text-[var(--text-faint)] mb-1">
-                  {isBn ? 'আপনার নাম' : 'YOUR NAME'}
-                </label>
-                <Input
-                  id="contact-name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={isBn ? 'যেমন: অনির্বাণ সেন' : 'e.g. John Doe'}
-                  className={`bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent-bengali)] ${errors.name ? 'border-red-500' : ''}`}
-                  aria-required="true"
-                  aria-invalid={!!errors.name}
-                />
-                {errors.name && (
-                  <p className="mt-1 text-xs text-red-500" role="alert">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="block text-xs font-mono text-[var(--text-faint)] mb-1">
+                    {isBn ? 'আপনার নাম' : 'YOUR NAME'}
+                  </label>
+                  <Input
+                    id="contact-name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={isBn ? 'যেমন: অনির্বাণ সেন' : 'e.g. John Doe'}
+                    autoComplete="name"
+                    className={`bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent-bengali)] ${errors.name ? 'border-red-500' : ''}`}
+                    aria-required="true"
+                    aria-invalid={!!errors.name}
+                  />
+                  {errors.name && (
+                    <p className="mt-1 text-xs text-red-500" role="alert">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
 
-              <div>
-                <label htmlFor="contact-email" className="block text-xs font-mono text-[var(--text-faint)] mb-1">
-                  {isBn ? 'ইমেল ঠিকানা' : 'EMAIL ADDRESS'}
-                </label>
-                <Input
-                  id="contact-email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  type="email"
-                  placeholder="your.email@example.com"
-                  className={`bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent-bengali)] ${errors.email ? 'border-red-500' : ''}`}
-                  aria-required="true"
-                  aria-invalid={!!errors.email}
-                />
-                {errors.email && (
-                  <p className="mt-1 text-xs text-red-500" role="alert">
-                    {errors.email}
-                  </p>
-                )}
+                <div>
+                  <label htmlFor="contact-email" className="block text-xs font-mono text-[var(--text-faint)] mb-1">
+                    {isBn ? 'ইমেল ঠিকানা' : 'EMAIL ADDRESS'}
+                  </label>
+                  <Input
+                    id="contact-email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    type="email"
+                    placeholder="your.email@example.com"
+                    autoComplete="email"
+                    className={`bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent-bengali)] ${errors.email ? 'border-red-500' : ''}`}
+                    aria-required="true"
+                    aria-invalid={!!errors.email}
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-red-500" role="alert">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div>
@@ -270,7 +279,7 @@ export default function Contact({ language }: ContactProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={isBn ? 'কী বিষয়ে কথা বলতে চান...' : 'Tell me about your project or inquiry...'}
-                  className={`bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent-bengali)] min-h-[120px] ${errors.message ? 'border-red-500' : ''}`}
+                  className={`bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent-bengali)] min-h-[130px] ${errors.message ? 'border-red-500' : ''}`}
                   aria-required="true"
                   aria-invalid={!!errors.message}
                 />
@@ -287,7 +296,10 @@ export default function Contact({ language }: ContactProps) {
                 className="w-full bg-[var(--accent-bengali)] hover:bg-[var(--accent-bengali-light)] text-white py-3 rounded text-sm font-medium transition-colors disabled:opacity-60 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bengali)] cursor-pointer"
               >
                 {loading ? (
-                  <span>{isBn ? 'পাঠানো হচ্ছে...' : 'Sending...'}</span>
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                    <span>{isBn ? 'পাঠানো হচ্ছে...' : 'Sending...'}</span>
+                  </>
                 ) : (
                   <>
                     <span>{isBn ? 'বার্তা পাঠান' : 'Send message'}</span>
@@ -295,6 +307,16 @@ export default function Contact({ language }: ContactProps) {
                   </>
                 )}
               </button>
+
+              <p className="text-center text-[11px] leading-relaxed text-[var(--text-faint)]">
+                {isBn ? 'অথবা সরাসরি ইমেল করুন — ' : 'Prefer email? Write to '}
+                <a
+                  href={`mailto:${contactDetails.email}`}
+                  className="text-[var(--accent-bengali)] hover:underline"
+                >
+                  {contactDetails.email}
+                </a>
+              </p>
             </form>
           </motion.div>
         </div>

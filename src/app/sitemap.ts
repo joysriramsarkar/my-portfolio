@@ -1,10 +1,13 @@
 import { MetadataRoute } from 'next';
 import { projects } from '@/data/projects';
-import { articles } from '@/data/writing';
+import { getPublishedArticles } from '@/lib/articles';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://joysriram.com';
   const siteDate = new Date('2026-10-03');
+  const publishedArticles = await getPublishedArticles();
 
   const projectEntries: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${baseUrl}/projects/${p.slug}`,
@@ -19,9 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  const writingEntries: MetadataRoute.Sitemap = articles.map((a) => ({
+  const writingEntries: MetadataRoute.Sitemap = publishedArticles.map((a) => ({
     url: `${baseUrl}/writing/${a.slug}`,
-    lastModified: new Date(a.date),
+    lastModified: new Date(a.updatedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
     alternates: {

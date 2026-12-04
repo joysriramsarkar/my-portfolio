@@ -58,7 +58,7 @@ export default function LabTeaser({ language }: LabTeaserProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className="p-5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-all flex flex-col justify-between"
+                className="group flex flex-col justify-between rounded border border-[var(--border)] bg-[var(--surface)] p-5 transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-sm"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -69,7 +69,7 @@ export default function LabTeaser({ language }: LabTeaserProps) {
                       #{String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <h3 className="font-semibold text-sm text-[var(--text)] mb-2">
+                  <h3 className="font-semibold text-sm text-[var(--text)] mb-2 transition-colors group-hover:text-[var(--accent-tech)]">
                     {isBn ? item.nameBn : item.nameEn}
                   </h3>
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">

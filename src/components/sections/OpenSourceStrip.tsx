@@ -82,7 +82,7 @@ export default function OpenSourceStrip({ language }: OpenSourceStripProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: i * 0.08 }}
-                className="p-6 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-all flex flex-col justify-between"
+                className="group flex flex-col justify-between rounded border border-[var(--border)] bg-[var(--surface)] p-6 transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-sm"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

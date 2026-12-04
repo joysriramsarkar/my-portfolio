@@ -19,7 +19,7 @@ export default function WritingTeaser({ language }: WritingTeaserProps) {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <BookMarked className="w-4 h-4 text-[var(--accent-bengali)]" aria-hidden="true" />
-              <p className="section-label text-[var(--accent-bengali)]">06 / WRITING</p>
+              <p className="section-label text-[var(--accent-bengali)]">07 / WRITING</p>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)]">
               {isBn ? 'প্রযুক্তি ও চিন্তার নোট' : 'Technical Notes & Writing'}
@@ -65,7 +65,7 @@ export default function WritingTeaser({ language }: WritingTeaserProps) {
                 </div>
 
                 <h3 className="text-base sm:text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent-bengali)] transition-colors">
-                  <Link href={`/writing#${article.slug}`}>
+                  <Link href={`/writing/${article.slug}?lang=${language}`}>
                     {isBn ? article.titleBn : article.titleEn}
                   </Link>
                 </h3>
@@ -76,7 +76,7 @@ export default function WritingTeaser({ language }: WritingTeaserProps) {
               </div>
 
               <Link
-                href={`/writing#${article.slug}`}
+                href={`/writing/${article.slug}?lang=${language}`}
                 className="text-xs font-medium text-[var(--accent-bengali)] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform self-start sm:self-auto shrink-0"
               >
                 {isBn ? 'পড়ুন' : 'Read'}

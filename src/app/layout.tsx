@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "next-themes";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 
 const hindSiliguri = Hind_Siliguri({
   variable: "--font-hind-siliguri",
@@ -96,7 +97,11 @@ export default function RootLayout({
 
   return (
     <html lang="bn" suppressHydrationWarning className={`${hindSiliguri.variable} ${poppins.variable}`}>
-      <body suppressHydrationWarning className="antialiased bg-[var(--bg)] text-[var(--text)] selection:bg-[var(--accent-bengali)] selection:text-white">
+      <body
+        id="top"
+        suppressHydrationWarning
+        className="antialiased bg-[var(--bg)] text-[var(--text)] selection:bg-[var(--accent-bengali)] selection:text-white"
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent-bengali)] focus:text-white focus:rounded focus:text-xs focus:font-mono"
@@ -109,8 +114,10 @@ export default function RootLayout({
         />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true}>
           <LanguageProvider>
-            {children}
-            <Toaster />
+            <MotionProvider>
+              {children}
+              <Toaster />
+            </MotionProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

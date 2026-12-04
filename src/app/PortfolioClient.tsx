@@ -1,7 +1,5 @@
 'use client';
 
-import { useState } from 'react';
-
 // Layout
 import SiteHeader from '@/components/layout/Navbar';
 import SiteFooter from '@/components/layout/Footer';
@@ -46,16 +44,16 @@ export default function PortfolioClient() {
         {/* 6. Open Source (04 / OPEN SOURCE) */}
         <OpenSourceStrip language={language} />
 
-        {/* 7. Build Log (TECHNICAL JOURNAL) */}
+        {/* 7. Build Log (05 / BUILD LOG) */}
         <BuildLogStrip language={language} />
 
-        {/* 8. About Teaser (05 / ABOUT) */}
+        {/* 8. About Teaser (06 / ABOUT) */}
         <AboutTeaser language={language} />
 
-        {/* 9. Writing Teaser (06 / WRITING) */}
+        {/* 9. Writing Teaser (07 / WRITING) */}
         <WritingTeaser language={language} />
 
-        {/* 10. Contact (07 / CONTACT) */}
+        {/* 10. Contact (08 / CONTACT) */}
         <Contact language={language} />
       </main>
 

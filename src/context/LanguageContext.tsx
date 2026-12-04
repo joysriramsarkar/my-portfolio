@@ -60,6 +60,18 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
     }
+    // Keep the URL shareable: /page?lang=en (Bengali stays on the canonical URL).
+    try {
+      const url = new URL(window.location.href);
+      if (lang === 'en') {
+        url.searchParams.set('lang', 'en');
+      } else {
+        url.searchParams.delete('lang');
+      }
+      window.history.replaceState(window.history.state, '', url.toString());
+    } catch {
+      // History API might be unavailable
+    }
   };
 
   const toggleLanguage = () => {
