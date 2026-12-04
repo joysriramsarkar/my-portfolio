@@ -30,6 +30,13 @@ export async function loginAction(
   _prevState: LoginState,
   formData: FormData
 ): Promise<LoginState> {
+  if (!process.env.ADMIN_PASSWORD || !process.env.ADMIN_SESSION_SECRET) {
+    return {
+      error:
+        'Admin access is not configured on this deployment. Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET.',
+    };
+  }
+
   const password = String(formData.get('password') ?? '');
 
   if (!password) {

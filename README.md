@@ -87,7 +87,16 @@ Features:
 - **Instant revalidation** — publishing from the admin updates `/writing` and the article URL immediately.
 - **Graceful fallback** — if the database is unreachable, the public site falls back to the starter essays in `src/data/writing.ts`.
 
-For deployment, add the four environment variables to Vercel and run `npm run db:push` once against the production database.
+For deployment, add these environment variables in Vercel → Project → Settings → Environment Variables for **Production and Preview** (no surrounding quotes):
+
+- `DATABASE_URL`
+- `DIRECT_URL`
+- `ADMIN_PASSWORD`
+- `ADMIN_SESSION_SECRET`
+
+Then trigger a new deployment. `prisma generate` runs automatically via `postinstall`; run `npm run db:push` once against the production database if it has not been initialised yet.
+
+> **Troubleshooting:** a build log saying `Environment variable not found: DATABASE_URL` means the variable is missing, or it was added only to the Development environment. The public Writing pages fall back to the starter essays so the build still succeeds, but `/admin` requires the database connection.
 
 ---
 

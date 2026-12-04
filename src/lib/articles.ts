@@ -23,8 +23,7 @@ export interface ArticleRecord {
   updatedAt: string;
 }
 
-function toRecord(row: PrismaArticle): ArticleRecord {
-  return {
+function toRecord(row: PrismaArticle): ArticleRecord {  return {
     id: row.id,
     slug: row.slug,
     status: row.status === 'published' ? 'published' : 'draft',
@@ -60,6 +59,11 @@ async function withDbRetry<T>(operation: () => Promise<T>, attempts = 3): Promis
   throw lastError;
 }
 
+/** Preview builds may not have database credentials; fall back quietly. */
+function databaseConfigured(): boolean {
+  return Boolean(process.env.DATABASE_URL);
+}
+
 /**
  * Static content is used as a read-only fallback if the database is
  * unreachable (e.g. a preview build without DATABASE_URL).
@@ -86,6 +90,8 @@ function fallbackRecords(): ArticleRecord[] {
 }
 
 export async function getPublishedArticles(): Promise<ArticleRecord[]> {
+  if (!databaseConfigured()) return fallbackRecords();
+
   try {
     const rows = await withDbRetry(() =>
       prisma.article.findMany({
@@ -101,6 +107,10 @@ export async function getPublishedArticles(): Promise<ArticleRecord[]> {
 }
 
 export async function getPublishedArticleBySlug(slug: string): Promise<ArticleRecord | null> {
+  if (!databaseConfigured()) {
+    return fallbackRecords().find((article) => article.slug === slug) ?? null;
+  }
+
   try {
     const row = await withDbRetry(() =>
       prisma.article.findFirst({
@@ -115,6 +125,10 @@ export async function getPublishedArticleBySlug(slug: string): Promise<ArticleRe
 }
 
 export async function getAdminArticles(): Promise<ArticleRecord[]> {
+  if (!databaseConfigured()) {
+    throw new Error('DATABASE_URL is not configured. Add it to your environment variables.');
+  }
+
   const rows = await withDbRetry(() =>
     prisma.article.findMany({
       orderBy: [{ updatedAt: 'desc' }],
@@ -124,6 +138,10 @@ export async function getAdminArticles(): Promise<ArticleRecord[]> {
 }
 
 export async function getAdminArticleById(id: string): Promise<ArticleRecord | null> {
+  if (!databaseConfigured()) {
+    throw new Error('DATABASE_URL is not configured. Add it to your environment variables.');
+  }
+
   const row = await withDbRetry(() => prisma.article.findUnique({ where: { id } }));
   return row ? toRecord(row) : null;
 }
