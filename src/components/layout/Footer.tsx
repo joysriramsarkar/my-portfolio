@@ -87,7 +87,7 @@ export default function SiteFooter({ language }: SiteFooterProps) {
               <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="break-all">{contactDetails.email}</span>
             </a>
-            <p className="mt-3 inline-flex items-start gap-2 text-sm text-[var(--text-muted)]">
+            <p className="mt-3 flex items-start gap-2 text-sm text-[var(--text-muted)]">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {isBn ? contactDetails.locationBn : contactDetails.locationEn}
             </p>

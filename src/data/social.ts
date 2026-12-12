@@ -1,4 +1,4 @@
-import { Facebook, Github, Linkedin, Twitter } from 'lucide-react';
+import { Facebook, Github, Linkedin, Twitter, Youtube } from 'lucide-react';
 
 /**
  * Single source of truth for social profiles and contact details.
@@ -13,9 +13,15 @@ export const socialLinks = [
   },
   {
     icon: Linkedin,
-    href: 'https://www.linkedin.com/in/joyshriramsarkar/',
+    href: 'https://www.linkedin.com/in/%E0%A6%9C%E0%A7%9F%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%B0%E0%A6%BE%E0%A6%AE-%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0-abb282110/',
     label: 'LinkedIn',
-    handle: 'in/joyshriramsarkar',
+    handle: 'in/জয়শ্রীরাম-সরকার-abb282110',
+  },
+  {
+    icon: Youtube,
+    href: 'https://www.youtube.com/channel/UC8OtTSnASKRi1qWGy-aBQZA',
+    label: 'YouTube',
+    handle: 'UC8OtTSnASKRi1qWGy-aBQZA',
   },
   {
     icon: Twitter,

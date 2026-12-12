@@ -83,7 +83,8 @@ export default function RootLayout({
     url: 'https://joysriram.com',
     sameAs: [
       'https://github.com/joysriramsarkar',
-      'https://www.linkedin.com/in/joyshriramsarkar/',
+      'https://www.linkedin.com/in/%E0%A6%9C%E0%A7%9F%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%B0%E0%A6%BE%E0%A6%AE-%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0-abb282110/',
+      'https://www.youtube.com/channel/UC8OtTSnASKRi1qWGy-aBQZA',
       'https://x.com/SarkarJoysriram',
       'https://www.facebook.com/joysriramsarkar0',
     ],
