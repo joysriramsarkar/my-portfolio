@@ -21,7 +21,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://joysriram.com"),
+  metadataBase: new URL("https://www.joysriram.com"),
   title: {
     default: "Joysriram Sarkar — AI-assisted Builder & Bengali Technologist",
     template: "%s | Joysriram Sarkar",
@@ -44,20 +44,20 @@ export const metadata: Metadata = {
     "বাংলা কম্পিউটিং",
     "Siliguri",
   ],
-  authors: [{ name: "Joysriram Sarkar", url: "https://joysriram.com" }],
+  authors: [{ name: "Joysriram Sarkar", url: "https://www.joysriram.com" }],
   creator: "Joysriram Sarkar",
   alternates: {
-    canonical: "https://joysriram.com",
+    canonical: "https://www.joysriram.com",
     languages: {
-      "bn": "https://joysriram.com",
-      "en": "https://joysriram.com?lang=en",
+      "bn": "https://www.joysriram.com",
+      "en": "https://www.joysriram.com?lang=en",
     },
   },
   openGraph: {
     title: "Joysriram Sarkar — AI-assisted Builder & Bengali Technologist",
     description:
       "Digital workshop of Joysriram Sarkar — exploring Bengali computing, open-source software, and AI-assisted engineering.",
-    url: "https://joysriram.com",
+    url: "https://www.joysriram.com",
     siteName: "Joysriram Sarkar",
     type: "website",
     locale: "bn_IN",
@@ -80,7 +80,7 @@ export default function RootLayout({
     '@type': 'Person',
     name: 'Joysriram Sarkar',
     alternateName: 'জয়শ্রীরাম সরকার',
-    url: 'https://joysriram.com',
+    url: 'https://www.joysriram.com',
     sameAs: [
       'https://github.com/joysriramsarkar',
       'https://www.linkedin.com/in/%E0%A6%9C%E0%A7%9F%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%B0%E0%A6%BE%E0%A6%AE-%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0-abb282110/',

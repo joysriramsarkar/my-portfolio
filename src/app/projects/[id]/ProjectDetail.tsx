@@ -35,12 +35,12 @@ export default function ProjectDetail({ slug }: { slug: string }) {
     name: isBn ? project.nameBn : project.name,
     description: isBn ? project.descriptionBn : project.description,
     codeRepository: project.githubUrl,
-    url: `https://joysriram.com/projects/${project.slug}`,
+    url: `https://www.joysriram.com/projects/${project.slug}`,
     programmingLanguage: project.technologies,
     author: {
       '@type': 'Person',
       name: 'Joysriram Sarkar',
-      url: 'https://joysriram.com',
+      url: 'https://www.joysriram.com',
     },
   };
 

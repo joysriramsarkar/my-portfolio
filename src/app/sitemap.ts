@@ -5,7 +5,7 @@ import { getPublishedArticles } from '@/lib/articles';
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://joysriram.com';
+  const baseUrl = 'https://www.joysriram.com';
   const siteDate = new Date('2026-10-03');
   const publishedArticles = await getPublishedArticles();
 

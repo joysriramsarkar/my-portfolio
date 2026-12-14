@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = 'https://joysriram.com';
+export const SITE_URL = 'https://www.joysriram.com';
 const SITE_NAME = 'Joysriram Sarkar';
 
 interface PageMetadataOptions {

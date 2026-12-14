@@ -45,7 +45,7 @@ export default async function Image() {
               textTransform: 'uppercase',
             }}
           >
-            joysriram.com
+            www.joysriram.com
           </span>
         </div>
 

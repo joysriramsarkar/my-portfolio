@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   const title = article.titleEn;
   const desc = article.excerptEn;
-  const url = `https://joysriram.com/writing/${article.slug}`;
+  const url = `https://www.joysriram.com/writing/${article.slug}`;
 
   return {
     title,

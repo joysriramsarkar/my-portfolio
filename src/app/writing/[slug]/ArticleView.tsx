@@ -32,11 +32,11 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     inLanguage: isBn ? 'bn' : 'en',
-    url: `https://joysriram.com/writing/${article.slug}`,
+    url: `https://www.joysriram.com/writing/${article.slug}`,
     author: {
       '@type': 'Person',
       name: 'Joysriram Sarkar',
-      url: 'https://joysriram.com',
+      url: 'https://www.joysriram.com',
     },
     publisher: {
       '@type': 'Person',
@@ -132,7 +132,7 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
           </Link>
           <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-faint)]">
             <Tag className="h-3 w-3" aria-hidden="true" />
-            joysriram.com/writing
+            www.joysriram.com/writing
           </span>
         </div>
       </main>

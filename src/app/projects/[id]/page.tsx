@@ -24,16 +24,16 @@ export async function generateMetadata({
     title: `${title} — Case Study`,
     description,
     alternates: {
-      canonical: `https://joysriram.com/projects/${project.slug}`,
+      canonical: `https://www.joysriram.com/projects/${project.slug}`,
       languages: {
-        bn: `https://joysriram.com/projects/${project.slug}?lang=bn`,
-        en: `https://joysriram.com/projects/${project.slug}?lang=en`,
+        bn: `https://www.joysriram.com/projects/${project.slug}?lang=bn`,
+        en: `https://www.joysriram.com/projects/${project.slug}?lang=en`,
       },
     },
     openGraph: {
       title: `${title} | Joysriram Sarkar`,
       description,
-      url: `https://joysriram.com/projects/${project.slug}`,
+      url: `https://www.joysriram.com/projects/${project.slug}`,
       type: 'article',
       locale: 'bn_IN',
     },
