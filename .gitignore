@@ -49,6 +49,9 @@ prompt
 
 server.log
 
+# Generated Prisma Client
+/src/generated/prisma/
+
 # SQLite databases (Prisma)
 *.db
 *.db-journal
