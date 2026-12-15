@@ -1,6 +1,6 @@
-import type { Article as PrismaArticle } from '@prisma/client';
+import type { Article as PrismaArticle } from '@/generated/prisma/client';
 import { articles as seedArticles } from '@/data/writing';
-import { prisma } from './prisma';
+import { getPrismaClient } from './prisma';
 
 export type ArticleStatus = 'draft' | 'published';
 
@@ -94,7 +94,7 @@ export async function getPublishedArticles(): Promise<ArticleRecord[]> {
 
   try {
     const rows = await withDbRetry(() =>
-      prisma.article.findMany({
+      getPrismaClient().article.findMany({
         where: { status: 'published' },
         orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
       })
@@ -113,7 +113,7 @@ export async function getPublishedArticleBySlug(slug: string): Promise<ArticleRe
 
   try {
     const row = await withDbRetry(() =>
-      prisma.article.findFirst({
+      getPrismaClient().article.findFirst({
         where: { slug, status: 'published' },
       })
     );
@@ -130,7 +130,7 @@ export async function getAdminArticles(): Promise<ArticleRecord[]> {
   }
 
   const rows = await withDbRetry(() =>
-    prisma.article.findMany({
+    getPrismaClient().article.findMany({
       orderBy: [{ updatedAt: 'desc' }],
     })
   );
@@ -142,7 +142,7 @@ export async function getAdminArticleById(id: string): Promise<ArticleRecord | n
     throw new Error('DATABASE_URL is not configured. Add it to your environment variables.');
   }
 
-  const row = await withDbRetry(() => prisma.article.findUnique({ where: { id } }));
+  const row = await withDbRetry(() => getPrismaClient().article.findUnique({ where: { id } }));
   return row ? toRecord(row) : null;
 }
 

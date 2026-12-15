@@ -1,12 +1,12 @@
 'use server';
 
-import { Prisma } from '@prisma/client';
+import { Prisma } from '@/generated/prisma/client';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { estimateReadTime } from '@/lib/articles';
 import { clearSession, isAdmin } from '@/lib/auth';
-import { prisma } from '@/lib/prisma';
+import { getPrismaClient } from '@/lib/prisma';
 
 export interface ArticleFormState {
   error?: string;
@@ -86,12 +86,12 @@ export async function saveArticleAction(
 
   try {
     if (id) {
-      const existing = await prisma.article.findUnique({ where: { id } });
+      const existing = await getPrismaClient().article.findUnique({ where: { id } });
       if (!existing) {
         return { error: 'This article no longer exists.' };
       }
 
-      await prisma.article.update({
+      await getPrismaClient().article.update({
         where: { id },
         data: {
           slug: input.slug,
@@ -111,7 +111,7 @@ export async function saveArticleAction(
         },
       });
     } else {
-      await prisma.article.create({
+      await getPrismaClient().article.create({
         data: {
           slug: input.slug,
           status,
@@ -153,12 +153,12 @@ export async function deleteArticleAction(formData: FormData): Promise<void> {
     redirect('/admin/writing');
   }
 
-  const article = await prisma.article.findUnique({ where: { id } });
+  const article = await getPrismaClient().article.findUnique({ where: { id } });
   if (!article) {
     redirect('/admin/writing');
   }
 
-  await prisma.article.delete({ where: { id } });
+  await getPrismaClient().article.delete({ where: { id } });
 
   revalidatePath('/writing');
   revalidatePath(`/writing/${article.slug}`);
